@@ -3,71 +3,65 @@
  * Cajamarca, Perú
  * 
  * Funcionalidades:
- * - Consola Vértice Fit: Selección de prendas y cambio de atuendo en vivo sobre el modelo.
+ * - Consola Vértice Fit: elige una prenda y cambia la foto del centro.
  * - Carrusel de productos derecho con flechas y paginación.
- * - Catálogo Bento con 6 productos y vista previa.
+ * - Catálogo: tocar una prenda la lleva al probador.
  * - Acordeón interactivo de Guía de Tallas (Abrigos y Pantalones).
- * - Modal de Pago Yape con QR oficial de Franquer Vidal Usquiza Abanto.
- * - Integración con Supabase y fallback a almacenamiento local seguro.
+ * - Pago con Yape de muestra: el QR no cobra.
+ * - El pedido de muestra se guarda solo en el navegador de quien visita.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   // --------------------------------------------------------------------------
   // 1. Catálogo del Armario
   // --------------------------------------------------------------------------
+  // imagen: lo que se ve en el centro. Saco y botas aún no tienen foto con modelo: se muestra la prenda.
   const coleccionArmario = [
     {
-      id: 'alpaca-coat',
-      name: 'Abrigo Texturizado Andes',
-      categoria: 'Abrigo de Alpaca',
-      etiqueta: 'MARRÓN PROFUNDO',
+      id: 'casaca-cuero',
+      name: 'Casaca de Cuero Andes',
       precio: 1450,
       imagen: 'imagenes/outfit-leather-jacket.webp',
       miniatura: 'imagenes/leather-jacket.webp'
     },
     {
-      id: 'terracotta-sweater',
-      name: 'Chompa The Cumbre Baby Alpaca',
-      categoria: 'Chompa Baby Alpaca',
-      etiqueta: 'ÁMBAR NATURAL',
+      id: 'chompa-alpaca',
+      name: 'Chompa Baby Alpaca',
       precio: 680,
       imagen: 'imagenes/outfit-terracotta-knit.webp',
       miniatura: 'imagenes/alpaca-knit.webp'
     },
     {
-      id: 'wool-trousers',
+      id: 'pantalon-lana',
       name: 'Pantalón Sastre de Lana',
-      categoria: 'Pantalón de Lana',
-      etiqueta: 'OBSIDIANA PURA',
       precio: 1600,
-      imagen: 'imagenes/outfit-wool-trousers.webp',
+      imagen: 'imagenes/outfit-leather-jacket.webp',
       miniatura: 'imagenes/wool-trousers.webp'
     },
     {
-      id: 'linen-blazer',
-      name: 'Pantalón Slim Lima',
-      categoria: 'Pantalón Slim',
-      etiqueta: 'TIERRA ANDINA',
+      id: 'saco-lino',
+      name: 'Saco de Lino',
       precio: 820,
       imagen: 'imagenes/outfit-linen-blazer.webp',
+      soloPrenda: true,
       miniatura: 'imagenes/linen-blazer.webp'
     },
     {
-      id: 'leather-boots',
+      id: 'botas-cuero',
       name: 'Botas de Cuero Desert',
-      categoria: 'Botas de Cuero',
-      etiqueta: 'CURTIDO VEGETAL',
       precio: 920,
-      imagen: 'imagenes/outfit-leather-jacket.webp',
+      imagen: 'imagenes/outfit-boots.webp',
+      soloPrenda: true,
       miniatura: 'imagenes/vertice-boots.webp'
     }
   ];
 
   let indiceActivo = 1; // Por defecto: Chompa Baby Alpaca
+  let vistaPrenda = false; // «Cambiar vista»: modelo o prenda sola
   let carrito = [
     {
-      id: 'terracotta-sweater',
-      name: 'Chompa The Cumbre Baby Alpaca',
+      id: 'chompa-alpaca',
+      name: 'Chompa Baby Alpaca',
       precio: 680,
       imagen: 'imagenes/alpaca-knit.webp',
       cantidad: 1
@@ -107,6 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const item = coleccionArmario[indiceActivo];
 
     // Animación fluida sobre el modelo
+    vistaPrenda = false;
     if (mainFittingModelImg) {
       mainFittingModelImg.style.opacity = '0.35';
       mainFittingModelImg.style.transform = 'scale(0.98)';
@@ -126,6 +121,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 150);
     }
 
+    // Actualizar los puntos del carrusel
+    document.querySelectorAll('.carousel-dot').forEach((punto, idx) => {
+      punto.classList.toggle('active', idx === indiceActivo);
+    });
+
     // Actualizar botones de selector
     outfitPillBtns.forEach((pill, idx) => {
       if (idx === indiceActivo) pill.classList.add('active');
@@ -134,16 +134,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Actualizar prendas seleccionadas
     selectedItemCards.forEach((card, idx) => {
-      if (idx === indiceActivo % 3) card.classList.add('active');
+      if (idx === indiceActivo) card.classList.add('active');
       else card.classList.remove('active');
     });
 
     // Actualizar precio en botón y modal
     if (btnTryOnThisLook) {
-      btnTryOnThisLook.textContent = `PROBAR ESTE LOOK (S/. ${item.precio.toLocaleString('es-PE')})`;
+      btnTryOnThisLook.textContent = `LLEVAR ESTE LOOK (S/. ${item.precio.toLocaleString('es-PE')})`;
     }
     if (yapeModalAmount) {
-      yapeModalAmount.textContent = `MONTO A PAGAR: S/. ${item.precio.toLocaleString('es-PE')}.00`;
+      yapeModalAmount.textContent = `TOTAL DEL PEDIDO: S/. ${item.precio.toLocaleString('es-PE')}.00`;
     }
   }
 
@@ -185,9 +185,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!yapeModalBackdrop) return;
     if (abrir) {
       yapeModalBackdrop.classList.add('open');
+      yapeModalBackdrop.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      if (btnCloseYapeModal) btnCloseYapeModal.focus();
     } else {
       yapeModalBackdrop.classList.remove('open');
+      yapeModalBackdrop.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
     }
   }
@@ -197,7 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const item = coleccionArmario[indiceActivo];
       carrito = [{ ...item, cantidad: 1 }];
       if (yapeModalAmount) {
-        yapeModalAmount.textContent = `MONTO A PAGAR: S/. ${item.precio.toLocaleString('es-PE')}.00`;
+        yapeModalAmount.textContent = `TOTAL DEL PEDIDO: S/. ${item.precio.toLocaleString('es-PE')}.00`;
       }
       toggleModalYape(true);
     });
@@ -215,27 +218,30 @@ document.addEventListener('DOMContentLoaded', () => {
     yapeModalBackdrop.addEventListener('click', (e) => {
       if (e.target === yapeModalBackdrop) toggleModalYape(false);
     });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') toggleModalYape(false);
+    });
   }
 
   if (btnConfirmPaymentAction) {
     btnConfirmPaymentAction.addEventListener('click', async () => {
       const item = coleccionArmario[indiceActivo];
-      btnConfirmPaymentAction.textContent = 'Guardando pedido en Supabase...';
+      btnConfirmPaymentAction.textContent = 'Guardando pedido…';
       btnConfirmPaymentAction.style.background = '#2A8C5A';
 
       if (window.verticeDB) {
         await window.verticeDB.saveYapeOrder({
-          clientName: 'Cliente VÉRTICE Cajamarca',
-          phone: '976000000',
+          clientName: 'Visita de muestra',
+          phone: '',
           total: item.precio,
           items: carrito
         });
       }
 
       setTimeout(() => {
-        alert(`🎉 ¡Pago con Yape Registrado con Éxito!\n\nPrenda: ${item.name}\nMonto: S/. ${item.precio.toLocaleString('es-PE')}.00\n\nTu pedido ha sido procesado exitosamente.`);
+        mostrarNotificacion(`Pedido de muestra guardado: ${item.name}. No se hizo ningún cobro.`);
         toggleModalYape(false);
-        btnConfirmPaymentAction.textContent = 'CONFIRMAR PAGO';
+        btnConfirmPaymentAction.textContent = 'CONFIRMAR PEDIDO DE MUESTRA';
         btnConfirmPaymentAction.style.background = '';
       }, 900);
     });
@@ -267,21 +273,69 @@ document.addEventListener('DOMContentLoaded', () => {
   // 6. Clic en Productos del Catálogo Bento
   // --------------------------------------------------------------------------
   document.querySelectorAll('.bento-product-card').forEach((card, idx) => {
-    card.addEventListener('click', () => {
-      if (idx < coleccionArmario.length) {
-        cambiarPrenda(idx);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        mostrarNotificacion(`👗 Probando en el modelo: ${coleccionArmario[idx].name}`);
-      }
+    const destino = card.dataset.look ? Number(card.dataset.look) : idx;
+    const probar = () => {
+      cambiarPrenda(destino);
+      document.getElementById('probador').scrollIntoView({ behavior: 'smooth' });
+      mostrarNotificacion(`En el probador: ${coleccionArmario[destino].name}`);
+    };
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.addEventListener('click', probar);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); probar(); }
     });
   });
+
+  // --------------------------------------------------------------------------
+  // 7. Botones del probador: tallas, vista y compartir
+  // --------------------------------------------------------------------------
+  const btnVerTallas = document.getElementById('btnVerTallas');
+  if (btnVerTallas) {
+    btnVerTallas.addEventListener('click', () => {
+      const tallas = document.getElementById('tallas');
+      if (!tallas.classList.contains('active')) tallas.querySelector('.help-accordion-header').click();
+      tallas.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  const btnCambiarVista = document.getElementById('btnCambiarVista');
+  if (btnCambiarVista) {
+    btnCambiarVista.addEventListener('click', () => {
+      const item = coleccionArmario[indiceActivo];
+      if (item.soloPrenda) {
+        mostrarNotificacion(`${item.name}: solo hay foto de la prenda`);
+        return;
+      }
+      vistaPrenda = !vistaPrenda;
+      mainFittingModelImg.style.opacity = '0.35';
+      setTimeout(() => {
+        mainFittingModelImg.src = vistaPrenda ? item.miniatura : item.imagen;
+        mainFittingModelImg.style.opacity = '1';
+      }, 150);
+    });
+  }
+
+  const btnCompartir = document.getElementById('btnCompartir');
+  if (btnCompartir) {
+    btnCompartir.addEventListener('click', async () => {
+      const datos = { title: 'VÉRTICE', text: `Mira: ${coleccionArmario[indiceActivo].name}`, url: location.href.split('#')[0] };
+      try {
+        if (navigator.share) await navigator.share(datos);
+        else {
+          await navigator.clipboard.writeText(datos.url);
+          mostrarNotificacion('Enlace copiado');
+        }
+      } catch (e) { /* la persona cerró el menú de compartir */ }
+    });
+  }
 
   // Notificaciones Toast
   function mostrarNotificacion(mensaje) {
     if (!toastContainer) return;
     const toast = document.createElement('div');
     toast.className = 'toast';
-    toast.innerHTML = `<span>⚡</span> <span>${mensaje}</span>`;
+    toast.textContent = mensaje;
     toastContainer.appendChild(toast);
     setTimeout(() => {
       toast.style.opacity = '0';

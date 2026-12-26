@@ -178,6 +178,8 @@ body {
 .nav-action-link:hover { color: #fff; }
 
 .btn-nav-bag-pill {
+  white-space: nowrap;
+  flex: none;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid var(--border-card);
   color: #fff;
@@ -231,7 +233,6 @@ body {
   height: 90%;
   border-radius: 8px 8px 0 0;
   background: radial-gradient(ellipse at 50% 60%, rgba(224, 139, 97, 0.45) 0%, rgba(196, 115, 74, 0.15) 50%, transparent 80%);
-  border: 2px solid rgba(224, 139, 97, 0.4);
   box-shadow: 0 0 100px rgba(196, 115, 74, 0.35), inset 0 0 50px rgba(224, 139, 97, 0.2);
 }
 
@@ -243,7 +244,7 @@ body {
   bottom: 0;
   height: 94%;
   width: auto;
-  max-width: 380px;
+  max-width: 440px;
   z-index: 3;
   display: flex;
   align-items: flex-end;
@@ -251,6 +252,7 @@ body {
 }
 .center-model-viewport img {
   max-height: 100%;
+  max-width: 100%;
   width: auto;
   object-fit: contain;
   object-position: bottom center;
@@ -273,6 +275,8 @@ body {
   text-transform: uppercase;
   color: var(--copper-light);
   font-weight: 800;
+  display: block;
+  margin-bottom: 8px;
 }
 .title-digital-wardrobe {
   font-family: var(--font-sans);
@@ -288,7 +292,7 @@ body {
   text-transform: uppercase;
   color: var(--text-dim);
   font-weight: 700;
-  margin-top: -6px;
+  margin-top: 10px;
 }
 
 /* Selected Items Row */
@@ -334,7 +338,7 @@ body {
 .adjust-fit-actions {
   display: flex;
   gap: 8px;
-  margin-top: 2px;
+  margin-top: 10px;
 }
 .btn-action-sm {
   background: rgba(255, 255, 255, 0.05);
@@ -850,6 +854,12 @@ body {
   border-bottom: 1px solid var(--border-line);
 }
 .help-accordion-header {
+  width: 100%;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  text-align: left;
+  gap: 16px;
   padding: 16px 0;
   display: flex;
   justify-content: space-between;
@@ -874,7 +884,7 @@ body {
   padding: 0;
 }
 .help-accordion-item.active .help-accordion-content {
-  max-height: 250px;
+  max-height: 460px;
   padding-bottom: 20px;
 }
 
@@ -1150,6 +1160,18 @@ body {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
 }
 
+/* Encuadres distintos de la misma foto */
+.heritage-card-photo img.foto-fibra { transform: scale(1.55); transform-origin: 8% 72%; }
+.heritage-card-photo img.foto-manos { transform: scale(1.5); transform-origin: 96% 50%; }
+.heritage-card-photo img.foto-punto { transform: scale(1.9); transform-origin: 50% 78%; }
+/* La foto llena su recuadro, sin marco claro alrededor */
+.bento-item-canvas, .carousel-img-canvas { padding: 0; background: #1a191d; }
+.bento-item-canvas img, .carousel-img-canvas img { width: 100%; height: 100%; object-fit: cover; }
+.footer-bottom-copyright-bar a { color: var(--text-dim); text-decoration: none; }
+.footer-bottom-copyright-bar a:hover { color: var(--copper-light); }
+section[id], #tallas { scroll-margin-top: 20px; }
+:focus-visible { outline: 2px solid var(--copper-light); outline-offset: 3px; }
+
 /* Responsive */
 @media (max-width: 1024px) {
   .wardrobe-stage-container { flex-direction: column; gap: 24px; }
@@ -1160,11 +1182,48 @@ body {
   .yape-modal-backdrop.open .yape-checkout-modal-card { transform: translate(50%, -50%) scale(1); }
 }
 
+/* Tableta: la barra más junta para que la bolsa no se salga */
+@media (min-width: 769px) and (max-width: 960px) {
+  .main-navbar-capsule { margin: 16px 16px 0; padding: 10px 16px; gap: 12px; }
+  .nav-links-menu { gap: 14px; }
+  .nav-right-actions { gap: 10px; }
+  .nav-right-actions .nav-action-link { font-size: 0; gap: 0; padding: 8px; }
+  .nav-right-actions .nav-action-link svg { width: 16px; height: 16px; }
+}
+
 @media (max-width: 768px) {
   .site-frame { margin: 10px auto; padding: 0 10px; }
-  .main-navbar-capsule { margin: 12px; padding: 8px 16px; }
-  .nav-links-menu { display: none; }
+  .subtitle-mix-match { text-wrap: balance; }
+  .main-navbar-capsule { margin: 12px; padding: 12px 16px; flex-wrap: wrap; gap: 12px; border-radius: 22px; }
+  .nav-links-menu { order: 3; width: 100%; justify-content: space-between; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
+  .nav-right-actions { gap: 12px; }
+  .nav-right-actions .nav-action-link { font-size: 0; gap: 0; padding: 8px; }
+  .nav-right-actions .nav-action-link svg { width: 16px; height: 16px; }
+  .nav-link-item a { font-size: 0.66rem; letter-spacing: 0.8px; padding: 6px 0; display: block; }
+  .hero-digital-wardrobe { padding: 12px 14px 36px; }
+  .wardrobe-stage-container { padding: 20px 12px 24px; }
+  .portal-doorway-glow { display: none; }
+  .wardrobe-left-panel { max-width: none; width: 100%; }
+  .center-model-viewport { width: 100%; height: 400px; }
+  .center-model-viewport img { border-radius: var(--r-md); }
+  .btn-tryon-master { padding: 15px 22px; letter-spacing: 1px; }
+  .tryon-footer-tagline { text-align: center; }
+  .bento-catalog-section, .lookbook-editorial-section, .heritage-story-section, .help-guidance-section { padding: 40px 18px; }
   .bento-six-grid { grid-template-columns: 1fr; }
   .lookbook-asymmetric-grid { grid-template-columns: 1fr; }
   .heritage-composite-grid { grid-template-columns: 1fr; }
+  .footer-bottom-copyright-bar { justify-content: center; text-align: center; }
+  .toast-container { left: 14px; right: 14px; bottom: 14px; }
+}
+
+/* Celular angosto: todo en dos filas */
+@media (max-width: 380px) {
+  .main-navbar-capsule { margin: 10px; padding: 12px 14px; gap: 10px; }
+  .main-navbar-capsule .nav-links-menu a { letter-spacing: 0.4px; font-size: 10px; }
+  .nav-right-actions { gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

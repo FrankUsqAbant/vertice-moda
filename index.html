@@ -7,13 +7,13 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <title>VÉRTICE — Sastrería Masculina Contemporánea & Armario Digital | Cajamarca, Perú</title>
-  <meta name="description" content="VÉRTICE — Alta sastrería masculina y punto de baby alpaca en Cajamarca, Perú. Prueba combinaciones en vivo en el probador digital y paga seguro con Yape QR.">
+  <meta name="description" content="VÉRTICE — Alta sastrería masculina y punto de baby alpaca en Cajamarca, Perú. Prueba combinaciones en vivo en el probador digital y mira cómo se pagaría con Yape.">
   <meta name="author" content="Franquer Vidal Usquiza Abanto">
   <meta name="theme-color" content="#070709">
 
   <!-- Open Graph -->
   <meta property="og:title" content="VÉRTICE — Sastrería Masculina Contemporánea & Armario Digital">
-  <meta property="og:description" content="Vértice Fit: Tu Armario Digital. Probador virtual interactivo y pago seguro con Yape QR en Cajamarca, Perú.">
+  <meta property="og:description" content="Vértice Fit: Tu Armario Digital. Probador virtual interactivo y pago con Yape de muestra, en Cajamarca, Perú.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_PE">
 
@@ -23,8 +23,6 @@
   <!-- Stylesheet -->
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- Supabase JS Client CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
@@ -54,11 +52,10 @@
         </ul>
 
         <div class="nav-right-actions">
-          <a href="#catalogo" class="nav-action-link">
+          <a href="#catalogo" class="nav-action-link" aria-label="Buscar en el catálogo">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             BUSCAR
           </a>
-          <a href="#ayuda" class="nav-action-link">MI CUENTA</a>
           <button class="btn-nav-bag-pill" id="cartToggleNav" aria-label="Bolsa de Compras">
             <span>BOLSA (1)</span>
           </button>
@@ -90,8 +87,8 @@
               <div class="selected-items-section">
                 <div class="selected-items-label">PRENDAS SELECCIONADAS</div>
                 <div class="selected-items-grid">
-                  <div class="selected-item-card" title="Abrigo Andes">
-                    <img src="imagenes/leather-jacket.webp" alt="Abrigo Andes">
+                  <div class="selected-item-card" title="Casaca de cuero">
+                    <img src="imagenes/leather-jacket.webp" alt="Casaca de cuero">
                   </div>
                   <div class="selected-item-card active" title="Chompa Baby Alpaca">
                     <img src="imagenes/alpaca-knit.webp" alt="Chompa Baby Alpaca">
@@ -102,8 +99,8 @@
                 </div>
 
                 <div class="adjust-fit-actions">
-                  <button class="btn-action-sm">AJUSTAR TALLA</button>
-                  <button class="btn-action-sm">CAMBIAR VISTA</button>
+                  <button class="btn-action-sm" id="btnVerTallas">VER TALLAS</button>
+                  <button class="btn-action-sm" id="btnCambiarVista">CAMBIAR VISTA</button>
                 </div>
               </div>
 
@@ -111,11 +108,11 @@
               <div class="outfit-switcher-section">
                 <div class="outfit-switcher-label">SELECTOR DE PRENDAS</div>
                 <div class="outfit-pills-row">
-                  <button class="outfit-pill-btn">ABRIGO DE ALPACA</button>
+                  <button class="outfit-pill-btn">CASACA DE CUERO</button>
                   <button class="outfit-pill-btn active">CHOMPA BABY ALPACA</button>
                   <button class="outfit-pill-btn">PANTALÓN DE LANA</button>
+                  <button class="outfit-pill-btn">SACO DE LINO</button>
                   <button class="outfit-pill-btn">BOTAS DE CUERO</button>
-                  <button class="outfit-pill-btn">ACCESORIOS</button>
                 </div>
               </div>
             </div>
@@ -143,7 +140,7 @@
                 </div>
               </div>
 
-              <button class="btn-share-card">COMPARTIR</button>
+              <button class="btn-share-card" id="btnCompartir">COMPARTIR</button>
             </div>
 
           </div>
@@ -151,7 +148,7 @@
           <!-- Botón Central de Acción Principal -->
           <div class="tryon-cta-bar">
             <button class="btn-tryon-master" id="btnTryOnThisLook">
-              PROBAR ESTE LOOK (S/. 680)
+              LLEVAR ESTE LOOK (S/. 680)
             </button>
             <div class="tryon-footer-tagline">Probador Virtual / Armario Digital · Cajamarca, Perú</div>
           </div>
@@ -164,140 +161,116 @@
         <section class="bento-catalog-section" id="catalogo">
           
           <div class="bento-header-group">
-            <div class="bento-header-tag">Catálogo Bento de Productos</div>
+            <div class="bento-header-tag">Toca una prenda y pruébala en el probador</div>
             <h2 class="bento-main-heading">LA NUEVA COLECCIÓN: MODERNISMO ANDINO</h2>
           </div>
 
           <div class="bento-six-grid">
-            
-            <!-- Card 1 -->
+
             <article class="bento-product-card">
               <div class="bento-item-canvas">
-                <span class="bento-item-tag">MARRÓN PROFUNDO</span>
-                <img src="imagenes/leather-jacket.webp" alt="Abrigo Texturizado Andes">
+                <span class="bento-item-tag">NEGRO OBSIDIANA</span>
+                <img src="imagenes/leather-jacket.webp" alt="Casaca de cuero negra" loading="lazy">
               </div>
               <div class="bento-card-meta">
-                <h3 class="bento-item-title">ABRIGO TEXTURIZADO ANDES</h3>
-                <span class="bento-more-dots">•••</span>
+                <h3 class="bento-item-title">CASACA DE CUERO ANDES</h3>
               </div>
               <div class="bento-item-brand">VÉRTICE · CAJAMARCA</div>
               <div class="bento-card-footer">
                 <div class="bento-swatches-dots">
-                  <span class="bento-swatch-dot" style="background:#543625;"></span>
                   <span class="bento-swatch-dot" style="background:#16151a;"></span>
-                  <span class="bento-swatch-dot" style="background:#7a7671;"></span>
                 </div>
                 <div class="bento-item-price">S/. 1,450</div>
               </div>
             </article>
 
-            <!-- Card 2 -->
             <article class="bento-product-card">
               <div class="bento-item-canvas">
                 <span class="bento-item-tag">ÁMBAR NATURAL</span>
-                <img src="imagenes/alpaca-knit.webp" alt="Chompa The Cumbre Baby Alpaca">
+                <img src="imagenes/alpaca-knit.webp" alt="Chompa de baby alpaca color terracota" loading="lazy">
               </div>
               <div class="bento-card-meta">
                 <h3 class="bento-item-title">CHOMPA BABY ALPACA</h3>
-                <span class="bento-more-dots">•••</span>
               </div>
               <div class="bento-item-brand">VÉRTICE · CAJAMARCA</div>
               <div class="bento-card-footer">
                 <div class="bento-swatches-dots">
-                  <span class="bento-swatch-dot" style="background:#c4734a;"></span>
-                  <span class="bento-swatch-dot" style="background:#b38363;"></span>
-                  <span class="bento-swatch-dot" style="background:#16151a;"></span>
+                  <span class="bento-swatch-dot" style="background:#c4532c;"></span>
                 </div>
                 <div class="bento-item-price">S/. 680</div>
               </div>
             </article>
 
-            <!-- Card 3 -->
             <article class="bento-product-card">
               <div class="bento-item-canvas">
-                <span class="bento-item-tag">OBSIDIANA PURA</span>
-                <img src="imagenes/wool-trousers.webp" alt="Pantalón Sastre de Lana">
+                <span class="bento-item-tag">GRIS PIZARRA</span>
+                <img src="imagenes/wool-trousers.webp" alt="Pantalón sastre de lana gris" loading="lazy">
               </div>
               <div class="bento-card-meta">
                 <h3 class="bento-item-title">PANTALÓN SASTRE DE LANA</h3>
-                <span class="bento-more-dots">•••</span>
               </div>
               <div class="bento-item-brand">VÉRTICE · CAJAMARCA</div>
               <div class="bento-card-footer">
                 <div class="bento-swatches-dots">
-                  <span class="bento-swatch-dot" style="background:#111013;"></span>
-                  <span class="bento-swatch-dot" style="background:#343338;"></span>
+                  <span class="bento-swatch-dot" style="background:#55565a;"></span>
                 </div>
                 <div class="bento-item-price">S/. 1,600</div>
               </div>
             </article>
 
-            <!-- Card 4 -->
             <article class="bento-product-card">
               <div class="bento-item-canvas">
-                <span class="bento-item-tag">TIERRA ANDINA</span>
-                <img src="imagenes/wool-trousers.webp" alt="Pantalón Slim Lima">
+                <span class="bento-item-tag">ARENA NATURAL</span>
+                <img src="imagenes/linen-blazer.webp" alt="Saco de lino color arena" loading="lazy">
               </div>
               <div class="bento-card-meta">
-                <h3 class="bento-item-title">PANTALÓN SLIM LIMA</h3>
-                <span class="bento-more-dots">•••</span>
+                <h3 class="bento-item-title">SACO DE LINO</h3>
               </div>
               <div class="bento-item-brand">VÉRTICE · CAJAMARCA</div>
               <div class="bento-card-footer">
                 <div class="bento-swatches-dots">
-                  <span class="bento-swatch-dot" style="background:#4a382a;"></span>
-                  <span class="bento-swatch-dot" style="background:#343338;"></span>
+                  <span class="bento-swatch-dot" style="background:#b9ab97;"></span>
                 </div>
                 <div class="bento-item-price">S/. 820</div>
               </div>
             </article>
 
-            <!-- Card 5 -->
-            <article class="bento-product-card">
-              <div class="bento-item-canvas">
-                <span class="bento-item-tag">TOSTADO CÁLIDO</span>
-                <img src="imagenes/alpaca-knit.webp" alt="Gorro de Baby Alpaca">
-              </div>
-              <div class="bento-card-meta">
-                <h3 class="bento-item-title">GORRO BABY ALPACA</h3>
-                <span class="bento-more-dots">•••</span>
-              </div>
-              <div class="bento-item-brand">VÉRTICE · CAJAMARCA</div>
-              <div class="bento-card-footer">
-                <div class="bento-swatches-dots">
-                  <span class="bento-swatch-dot" style="background:#8c4c24;"></span>
-                  <span class="bento-swatch-dot" style="background:#16151a;"></span>
-                </div>
-                <div class="bento-item-price">S/. 330</div>
-              </div>
-            </article>
-
-            <!-- Card 6 -->
             <article class="bento-product-card">
               <div class="bento-item-canvas">
                 <span class="bento-item-tag" style="background:#1e3a2b; color:#6ee7b7;">CURTIDO VEGETAL</span>
-                <img src="imagenes/vertice-boots.webp" alt="Botas Desert de Cuero">
+                <img src="imagenes/vertice-boots.webp" alt="Botas de cuero marrón" loading="lazy">
               </div>
               <div class="bento-card-meta">
                 <h3 class="bento-item-title">BOTAS DE CUERO DESERT</h3>
-                <span class="bento-more-dots">•••</span>
               </div>
               <div class="bento-item-brand">VÉRTICE · CAJAMARCA</div>
               <div class="bento-card-footer">
                 <div class="bento-swatches-dots">
-                  <span class="bento-swatch-dot" style="background:#8c4c24;"></span>
-                  <span class="bento-swatch-dot" style="background:#16151a;"></span>
+                  <span class="bento-swatch-dot" style="background:#5a2e1c;"></span>
                 </div>
                 <div class="bento-item-price">S/. 920</div>
               </div>
             </article>
 
-          </div>
+            <article class="bento-product-card bento-look-card" data-look="0">
+              <div class="bento-item-canvas">
+                <span class="bento-item-tag">EL LOOK</span>
+                <img src="imagenes/lookbook-1.webp" alt="Look con casaca de cuero y pantalón de lana" loading="lazy">
+              </div>
+              <div class="bento-card-meta">
+                <h3 class="bento-item-title">LOOK CASACA + PANTALÓN</h3>
+              </div>
+              <div class="bento-item-brand">VÉRTICE · CAJAMARCA</div>
+              <div class="bento-card-footer">
+                <div class="bento-swatches-dots">
+                  <span class="bento-swatch-dot" style="background:#16151a;"></span>
+                  <span class="bento-swatch-dot" style="background:#55565a;"></span>
+                </div>
+                <div class="bento-item-price">S/. 3,050</div>
+              </div>
+            </article>
 
-          <div class="bento-loadmore-row">
-            <button class="btn-loadmore-pill">CARGAR MÁS PRENDAS</button>
           </div>
-
         </section>
 
         <!-- ==================================================================
@@ -305,13 +278,13 @@
              ================================================================== -->
         <section class="lookbook-editorial-section" id="lookbook">
           
-          <div class="lookbook-section-label">Fotografía Editorial & Lookbook</div>
+          <div class="lookbook-section-label">Lookbook</div>
 
           <div class="lookbook-asymmetric-grid">
             
             <div class="lookbook-photo-card">
               <div class="lookbook-img-frame">
-                <img src="imagenes/lookbook-1.webp" alt="Editorial Ecos Andinos">
+                <img src="imagenes/lookbook-1.webp" alt="Modelo con casaca de cuero caminando entre muros de concreto" loading="lazy">
               </div>
               <div class="lookbook-caption-box">
                 <h3 class="lookbook-caption-title">EDITORIAL NO. 3 | ECOS ANDINOS</h3>
@@ -321,7 +294,7 @@
 
             <div class="lookbook-photo-card">
               <div class="lookbook-img-frame">
-                <img src="imagenes/hero-model.webp" alt="Historias con Estilo 1">
+                <img src="imagenes/hero-model.webp" alt="Modelo con chompa de baby alpaca color terracota" loading="lazy">
               </div>
               <div class="lookbook-caption-box">
                 <h3 class="lookbook-caption-title">HISTORIAS CON ESTILO</h3>
@@ -329,31 +302,8 @@
               </div>
             </div>
 
-            <div class="lookbook-photo-card">
-              <div class="lookbook-img-frame">
-                <img src="imagenes/outfit-leather-jacket.webp" alt="Historias con Estilo 2">
-              </div>
-              <div class="lookbook-caption-box">
-                <h3 class="lookbook-caption-title">HISTORIAS CON ESTILO</h3>
-                <p class="lookbook-caption-desc">TEXTURAS DE CUERO VEGETAL Y CORTE ANATÓMICO CONTEMPORÁNEO.</p>
-              </div>
-            </div>
-
-            <div class="lookbook-photo-card">
-              <div class="lookbook-img-frame">
-                <img src="imagenes/outfit-terracotta-knit.webp" alt="Historias con Estilo 3">
-              </div>
-              <div class="lookbook-caption-box">
-                <h3 class="lookbook-caption-title">HISTORIAS CON ESTILO</h3>
-                <p class="lookbook-caption-desc">HILADO ARTESANAL EN TELAR Y CALIDEZ NATURAL PARA EL CLIMA URBANO.</p>
-              </div>
-            </div>
-
           </div>
 
-          <div class="bento-loadmore-row">
-            <button class="btn-loadmore-pill">VER GALERÍA COMPLETA</button>
-          </div>
 
         </section>
 
@@ -369,7 +319,7 @@
             <!-- Card 1 -->
             <div class="heritage-story-card">
               <div class="heritage-card-photo">
-                <img src="imagenes/artisan-origin.webp" alt="Fibras de Alpaca">
+                <img class="foto-fibra" src="imagenes/artisan-origin.webp" alt="Lana y husos junto al telar" loading="lazy">
               </div>
               <h3 class="heritage-card-heading">FIBRAS DE ALPACA SOSTENIBLES</h3>
               <p class="heritage-card-body">FIBRAS DE ALTA MONTAÑA RECOLECTADAS CON ESQUILA RESPONSABLE Y RESPETO AL ANIMAL EN LA JALCA CAJAMARQUINA.</p>
@@ -378,7 +328,7 @@
             <!-- Card 2 -->
             <div class="heritage-story-card">
               <div class="heritage-card-photo">
-                <img src="imagenes/artisan-origin.webp" alt="Telar Tradicional">
+                <img class="foto-manos" src="imagenes/artisan-origin.webp" alt="Manos tejiendo en un telar tradicional" loading="lazy">
               </div>
               <h3 class="heritage-card-heading">ARTESANÍA EN TELAR TRADICIONAL</h3>
               <p class="heritage-card-body">TEJIDO A MANO EN TELARES TRADICIONALES POR MAESTROS CAJAMARQUINOS, PRESERVANDO TÉCNICAS MILENARIAS.</p>
@@ -387,7 +337,7 @@
             <!-- Card 3 -->
             <div class="heritage-story-card">
               <div class="heritage-card-photo">
-                <img src="imagenes/hero-model.webp" alt="Herencia y Diseño">
+                <img class="foto-punto" src="imagenes/alpaca-knit.webp" alt="Detalle del punto de la chompa de baby alpaca" loading="lazy">
               </div>
               <h3 class="heritage-card-heading">HERENCIA Y DISEÑO MODERNO</h3>
               <p class="heritage-card-body">ARQUITECTURA ANDINA AUTÉNTICA Y SILUETAS LIMPIAS DISEÑADAS PARA EL HOMBRE CONTEMPORÁNEO.</p>
@@ -408,10 +358,10 @@
           <div class="help-accordion-container">
             
             <div class="help-accordion-item">
-              <div class="help-accordion-header">
+              <button type="button" class="help-accordion-header">
                 <span>ENCUENTRA TU TALLA EXACTA</span>
                 <span class="help-accordion-icon">+</span>
-              </div>
+              </button>
               <div class="help-accordion-content">
                 <p style="color:var(--text-dim); font-size:0.8rem; line-height:1.5;">
                   Nuestras prendas cuentan con un patronaje regular contemporáneo diseñado para un calce cómodo, estructurado y elegante.
@@ -419,59 +369,35 @@
               </div>
             </div>
 
-            <div class="help-accordion-item active">
-              <div class="help-accordion-header">
+            <div class="help-accordion-item active" id="tallas">
+              <button type="button" class="help-accordion-header">
                 <span>GUÍA DE TALLAS: ABRIGOS Y PANTALONES</span>
                 <span class="help-accordion-icon">−</span>
-              </div>
+              </button>
               <div class="help-accordion-content">
                 <table class="size-guide-dark-table">
                   <thead>
-                    <tr>
-                      <th>PRENDA / TALLA</th>
-                      <th>XS</th>
-                      <th>S</th>
-                      <th>M</th>
-                      <th>L</th>
-                      <th>XL</th>
-                      <th>2XL</th>
-                      <th>3XL</th>
-                      <th>4XL</th>
-                    </tr>
+                    <tr><th>TALLA</th><th>PECHO (CM)</th><th>CINTURA (CM)</th></tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td><strong>ABRIGOS & CHOMPAS (PECHO CM)</strong></td>
-                      <td>88</td>
-                      <td>94</td>
-                      <td>100</td>
-                      <td>106</td>
-                      <td>112</td>
-                      <td>118</td>
-                      <td>124</td>
-                      <td>130</td>
-                    </tr>
-                    <tr>
-                      <td><strong>PANTALONES (CINTURA CM)</strong></td>
-                      <td>72</td>
-                      <td>78</td>
-                      <td>84</td>
-                      <td>90</td>
-                      <td>96</td>
-                      <td>102</td>
-                      <td>108</td>
-                      <td>114</td>
-                    </tr>
+                    <tr><td><strong>XS</strong></td><td>88</td><td>72</td></tr>
+                    <tr><td><strong>S</strong></td><td>94</td><td>78</td></tr>
+                    <tr><td><strong>M</strong></td><td>100</td><td>84</td></tr>
+                    <tr><td><strong>L</strong></td><td>106</td><td>90</td></tr>
+                    <tr><td><strong>XL</strong></td><td>112</td><td>96</td></tr>
+                    <tr><td><strong>2XL</strong></td><td>118</td><td>102</td></tr>
+                    <tr><td><strong>3XL</strong></td><td>124</td><td>108</td></tr>
+                    <tr><td><strong>4XL</strong></td><td>130</td><td>114</td></tr>
                   </tbody>
                 </table>
               </div>
             </div>
 
             <div class="help-accordion-item">
-              <div class="help-accordion-header">
+              <button type="button" class="help-accordion-header">
                 <span>INSTRUCCIONES DE CUIDADO Y LAVADO</span>
                 <span class="help-accordion-icon">+</span>
-              </div>
+              </button>
               <div class="help-accordion-content">
                 <p style="color:var(--text-dim); font-size:0.8rem; line-height:1.5;">
                   Lavado en seco o a mano con agua fría para prendas de baby alpaca y lana andina. Para prendas de cuero, aplicar crema acondicionadora natural.
@@ -480,10 +406,10 @@
             </div>
 
             <div class="help-accordion-item">
-              <div class="help-accordion-header">
+              <button type="button" class="help-accordion-header">
                 <span>ENVÍOS A TODO EL PERÚ & DEVOLUCIONES</span>
                 <span class="help-accordion-icon">+</span>
-              </div>
+              </button>
               <div class="help-accordion-content">
                 <p style="color:var(--text-dim); font-size:0.8rem; line-height:1.5;">
                   Despachamos a Lima y provincias mediante Olva Courier y Shalom. Envío gratuito en compras superiores a S/. 450. Cambios dentro de los primeros 15 días.
@@ -492,10 +418,10 @@
             </div>
 
             <div class="help-accordion-item">
-              <div class="help-accordion-header">
+              <button type="button" class="help-accordion-header">
                 <span>SISTEMA DE PROBADOR VÉRTICE FIT</span>
                 <span class="help-accordion-icon">+</span>
-              </div>
+              </button>
               <div class="help-accordion-content">
                 <p style="color:var(--text-dim); font-size:0.8rem; line-height:1.5;">
                   Nuestro probador interactivo te permite previsualizar en vivo cómo combina cada pieza antes de realizar tu pedido.
@@ -504,13 +430,13 @@
             </div>
 
             <div class="help-accordion-item">
-              <div class="help-accordion-header">
+              <button type="button" class="help-accordion-header">
                 <span>PAGO RÁPIDO CON YAPE Y PLIN</span>
                 <span class="help-accordion-icon">+</span>
-              </div>
+              </button>
               <div class="help-accordion-content">
                 <p style="color:var(--text-dim); font-size:0.8rem; line-height:1.5;">
-                  Puedes pagar directamente escaneando el código QR de Yape sin comisiones bancarias. Los pedidos se procesan al instante.
+                  Al elegir una prenda verás cómo sería el pago con Yape. Esta es una tienda de muestra: el código QR no cobra y el pedido solo se guarda en tu navegador.
                 </p>
               </div>
             </div>
@@ -533,26 +459,13 @@
             <li><a href="#catalogo">TIENDA</a></li>
             <li><a href="#lookbook">COLECCIONES</a></li>
             <li><a href="#herencia">NOSOTROS</a></li>
-            <li><a href="#herencia">SOSTENIBILIDAD</a></li>
-            <li><a href="#herencia">SHOWROOM CAJAMARCA</a></li>
-            <li><a href="#ayuda">CONTACTO</a></li>
+            <li><a href="#ayuda">TALLAS Y AYUDA</a></li>
           </ul>
-
-          <div class="footer-social-row">
-            <a href="#" aria-label="Instagram">📸</a>
-            <a href="#" aria-label="LinkedIn">💼</a>
-            <a href="#" aria-label="YouTube">▶️</a>
-            <a href="#" aria-label="TikTok">🎵</a>
-          </div>
         </div>
 
         <div class="footer-bottom-copyright-bar">
-          <span>© 2026 VÉRTICE MODA S.A. TODOS LOS DERECHOS RESERVADOS. CAJAMARCA, PERÚ 🇵🇪</span>
-          <div style="display:flex; gap:16px;">
-            <span>TÉRMINOS Y CONDICIONES</span>
-            <span>POLÍTICA DE PRIVACIDAD</span>
-            <span>AVISO LEGAL</span>
-          </div>
+          <span>© 2026 VÉRTICE · CAJAMARCA, PERÚ · TIENDA DE MUESTRA</span>
+          <a href="https://frank-abanto.pages.dev/" target="_blank" rel="noopener">DISEÑO Y CÓDIGO: FRANK ABANTO</a>
         </div>
       </footer>
 
@@ -560,34 +473,34 @@
   </div>
 
   <!-- ========================================================================
-       8. MODAL DE PAGO CON CÓDIGO QR DE YAPE (Titular Oficial)
+       8. PAGO CON YAPE (DE MUESTRA: EL QR NO COBRA)
        ======================================================================== -->
   <div class="yape-modal-backdrop" id="yapeModalBackdrop" aria-hidden="true">
-    <aside class="yape-checkout-modal-card" role="dialog" aria-label="Checkout Seguro con Yape">
+    <aside class="yape-checkout-modal-card" role="dialog" aria-modal="true" aria-label="Pago de muestra con Yape">
       
       <div class="yape-modal-header">
-        <div class="yape-modal-title">PAGO SEGURO<br>CON YAPE QR</div>
+        <div class="yape-modal-title">PAGO CON YAPE<br>(DE MUESTRA)</div>
         <button class="btn-close-modal" id="btnCloseYapeModal">CERRAR ✕</button>
       </div>
 
       <div class="yape-inner-qr-frame">
-        <span class="yape-tag-sub">PAGA CON YAPE · ESCANEA EL CÓDIGO QR</span>
+        <span class="yape-tag-sub">ASÍ SE VERÍA EL PAGO</span>
 
-        <!-- Código QR Limpio de Yape -->
+        <!-- QR de muestra: solo abre esta misma web -->
         <div class="yape-qr-image-box" style="width:160px; height:160px; background:#fff; border-radius:12px; overflow:hidden; padding:10px; display:flex; align-items:center; justify-content:center; margin:0 auto;">
-          <img src="imagenes/yape-qr.webp" alt="Código QR Yape Oficial" style="width:100%; height:100%; object-fit:contain; display:block;">
+          <img src="imagenes/qr-muestra.svg" alt="Código QR de muestra, no cobra" style="width:100%; height:100%; object-fit:contain; display:block;">
         </div>
 
         <div class="yape-scan-instructions" style="font-size:0.75rem; color:#fff; font-weight:700;">
-          ESCANEA PARA PAGAR
+          ESTE QR NO COBRA
         </div>
-        <div class="yape-amount-highlight" id="yapeModalAmount">MONTO A PAGAR: S/. 680.00</div>
+        <div class="yape-amount-highlight" id="yapeModalAmount">TOTAL DEL PEDIDO: S/. 680.00</div>
         <div style="font-size:0.65rem; color:var(--text-muted); letter-spacing:0.5px;">
-          YAPE · BCP · PLIN · CAJAMARCA, PERÚ
+          AQUÍ IRÍA EL CÓDIGO DE LA TIENDA
         </div>
       </div>
 
-      <button class="btn-confirm-payment-action" id="btnConfirmPaymentAction">CONFIRMAR PAGO</button>
+      <button class="btn-confirm-payment-action" id="btnConfirmPaymentAction">CONFIRMAR PEDIDO DE MUESTRA</button>
 
     </aside>
   </div>

@@ -1,56 +1,16 @@
-# ❖ VÉRTICE — Contemporary Menswear & Digital Wardrobe (AW26)
+<!-- Foto quieta para la revista y las tarjetas del perfil: <img src="https://raw.githubusercontent.com/FrankUsqAbant/vertice-moda/main/docs/preview.webp"> -->
 
-<div align="center">
-  <p align="center">
-    <strong>Plataforma E-Commerce de Alta Sastrería Masculina & Probador Virtual Interactivo</strong><br>
-    <em>Cajamarca, Perú (3,000 m.s.n.m.)</em>
-  </p>
+<p align="center"><a href="https://frankusqabant.github.io/vertice-moda/">
+  <picture>
+    <source media="(max-width: 480px)" srcset="https://raw.githubusercontent.com/FrankUsqAbant/vertice-moda/main/docs/readme/portada-movil.svg">
+    <source media="(min-width: 1300px)" srcset="https://raw.githubusercontent.com/FrankUsqAbant/vertice-moda/main/docs/readme/portada.svg" width="838" height="524">
+    <img src="https://raw.githubusercontent.com/FrankUsqAbant/vertice-moda/main/docs/readme/portada.svg" width="100%" alt="La tienda VÉRTICE en uso: se eligen unas botas, se toca una casaca del catálogo y el probador cambia; al final se ve el pago de muestra. Toca para abrirla.">
+  </picture>
+</a></p>
 
-  <p align="center">
-    <a href="https://frankusqabant.github.io/vertice-moda/">
-      <img src="https://img.shields.io/badge/🌐_Visitar_Sitio_Web-GitHub_Pages-2A8C5A?style=for-the-badge&logo=github&logoColor=white" alt="Sitio Web en Vivo" />
-    </a>
-    <img src="https://img.shields.io/badge/Yape_QR-Pagos_Directos-720e9e?style=for-the-badge" alt="Yape" />
-    <img src="https://img.shields.io/badge/Database-Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
-    <img src="https://img.shields.io/badge/Imágenes-100%25_WebP-f59e0b?style=for-the-badge" alt="WebP" />
-  </p>
+<p align="center">
+  <a href="https://frankusqabant.github.io/vertice-moda/#probador"><img src="https://raw.githubusercontent.com/FrankUsqAbant/vertice-moda/main/docs/readme/b-probador.svg" height="42" alt="Abrir el probador"></a>&nbsp;
+  <a href="https://github.com/FrankUsqAbant/vertice-moda/blob/main/docs/DETALLES.md"><img src="https://raw.githubusercontent.com/FrankUsqAbant/vertice-moda/main/docs/readme/b-detalles.svg" height="42" alt="Cómo está hecha"></a>
+</p>
 
-  <br />
-
-  <a href="https://frankusqabant.github.io/vertice-moda/">
-    <img src="imagenes/readme/preview-vertice.webp" alt="Página de Inicio de VÉRTICE" width="880" style="border-radius: 14px; border: 1px solid rgba(196, 115, 74, 0.4); box-shadow: 0 16px 40px rgba(0,0,0,0.8);" />
-  </a>
-</div>
-
----
-
-## 🏔️ Sobre el Proyecto
-
-**VÉRTICE** es una plataforma web de moda masculina contemporánea que fusiona el legado textil milenario de los Andes con diseño arquitectónico de vanguardia. Confeccionado en **Cajamarca, Perú** utilizando **100% Baby Alpaca**, lino orgánico y cuero con curtido vegetal.
-
-> 🌐 **Sitio Web Oficial:** [https://frankusqabant.github.io/vertice-moda/](https://frankusqabant.github.io/vertice-moda/)
-
----
-
-## ⚡ Características Principales
-
-- 👕 **Probador Virtual Interactivo (*Vértice Fit*):** Cambia de prenda en vivo sobre el modelo en un escenario de estudio con iluminación ambiental.
-- 🎛️ **Catálogo Bento "Modernismo Andino":** 6 prendas emblemáticas con precios en Soles (`S/.`) y selectores de color.
-- 📸 **Lookbook Editorial:** Fotografía de alta costura ambientada en paisajes cajamarquinos.
-- 🦙 **Herencia Textil:** Documental interactivo sobre el hilado tradicional en telar.
-- 📐 **Guía de Tallas & FAQ:** Acordeón con tabla estructurada de medidas en centímetros (*XS* a *4XL*).
-- 🟣 **Modal de Pago Yape QR:** Código QR escaneable oficial para pagos directos y registro en **Supabase** (con fallback local).
-
----
-
-## 🌐 Acceso al Proyecto en Producción
-
-El proyecto se encuentra alojado y disponible públicamente en **GitHub Pages**:
-
-👉 **[https://frankusqabant.github.io/vertice-moda/](https://frankusqabant.github.io/vertice-moda/)**
-
----
-
-<div align="center">
-  <sub>© 2026 VÉRTICE MODA S.A. · Cajamarca, Perú 🇵🇪 · Desarrollado por <strong>Franquer Vidal Usquiza Abanto</strong></sub>
-</div>
+<p align="center"><sub>Tienda de muestra: ninguna&nbsp;compra&nbsp;es&nbsp;real.<br>Hecha por <a href="https://frank-abanto.pages.dev/">Frank Abanto</a></sub></p>

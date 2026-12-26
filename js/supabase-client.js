@@ -7,7 +7,7 @@
 // Reemplaza con tus credenciales de Supabase Dashboard (Project Settings > API)
 const SUPABASE_CONFIG = {
   url: window.ENV_SUPABASE_URL || 'https://xyzcompany.supabase.co',
-  anonKey: window.ENV_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
+  anonKey: window.ENV_SUPABASE_ANON_KEY || '',
   isDemo: true // En modo demo guarda localmente hasta conectar las credenciales reales
 };
 
